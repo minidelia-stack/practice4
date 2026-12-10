@@ -1,0 +1,23 @@
+import java.util.Scanner;
+
+public class Task4 {
+    static int count(int pos, int sumLeft, boolean started, int k, int s) {
+        if (pos == k) {
+            return (sumLeft == 0 && started) ? 1 : 0;
+        }
+        int total = 0;
+        int startDigit = started ? 0 : 1;
+        for (int d = startDigit; d <= 9; d++) {
+            if (d > sumLeft) break;
+            total += count(pos + 1, sumLeft - d, true, k, s);
+        }
+        return total;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int k = sc.nextInt();
+        int s = sc.nextInt();
+        System.out.println(count(0, s, false, k, s));
+    }
+}
