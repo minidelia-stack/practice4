@@ -8,13 +8,12 @@ public class Exception8 {
                 System.out.println("i = " + i);
             } catch (IllegalArgumentException e) {
                 System.out.println("Handled: " + e.getMessage());
-                // continue — перейти к следующей итерации
                 continue;
             } finally {
                 System.out.println("  [finally for i=" + i + "]");
             }
             if (i == 3) {
-                break; // выйти из цикла
+                break;
             }
         }
         System.out.println("Done");
