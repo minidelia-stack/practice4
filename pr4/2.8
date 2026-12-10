@@ -1,0 +1,22 @@
+public class Exception8 {
+    public static void main(String[] args) {
+        for (int i = 0; i < 5; i++) {
+            try {
+                if (i == 2) {
+                    throw new IllegalArgumentException("i==2 not allowed");
+                }
+                System.out.println("i = " + i);
+            } catch (IllegalArgumentException e) {
+                System.out.println("Handled: " + e.getMessage());
+                // continue — перейти к следующей итерации
+                continue;
+            } finally {
+                System.out.println("  [finally for i=" + i + "]");
+            }
+            if (i == 3) {
+                break; // выйти из цикла
+            }
+        }
+        System.out.println("Done");
+    }
+}
