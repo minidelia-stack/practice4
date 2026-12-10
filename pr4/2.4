@@ -1,0 +1,18 @@
+public class Exception4 {
+    public void exceptionDemo() {
+        try {
+            System.out.println("Inside try");
+            if (true) {
+                throw new RuntimeException();
+            }
+        } catch (Exception e) {
+            System.out.println("Caught: " + e.getClass().getSimpleName());
+        } finally {
+            System.out.println("Finally block executed");
+        }
+    }
+
+    public static void main(String[] args) {
+        new Exception4().exceptionDemo();
+    }
+}
