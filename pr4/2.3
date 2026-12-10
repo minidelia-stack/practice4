@@ -1,0 +1,18 @@
+public class Exception3 {
+    public void exceptionDemo() {
+        try {
+            int[] arr = new int[5];
+            arr[10] = 1;          // ArrayIndexOutOfBoundsException
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Index out of bounds");
+        } catch (RuntimeException e) {
+            System.out.println("Runtime exception");
+        } catch (Exception e) {
+            System.out.println("General exception");
+        }
+    }
+
+    public static void main(String[] args) {
+        new Exception3().exceptionDemo();
+    }
+}
